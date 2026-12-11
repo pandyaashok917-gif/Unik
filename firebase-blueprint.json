@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe ViraX user account profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "gu"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "historyPaused": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "accountStatus", "historyPaused", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII isolated from public user profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "birthYear": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Creator channel starting at 0 subscribers, 0 views, 0 videos",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "subscriberCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "videoCount": { "type": "integer" },
+        "qualifiedWatchHours": { "type": "number" },
+        "qualifiedShortsViews": { "type": "integer" },
+        "monetizationStatus": { "type": "string", "enum": ["not_submitted", "under_review", "approved", "rejected", "action_required", "suspended"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "publicFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "handle", "subscriberCount", "totalViews", "videoCount", "qualifiedWatchHours", "qualifiedShortsViews", "monetizationStatus", "notificationsEnabled", "publicFlag", "createdAt", "updatedAt"]
+    },
+    "ChannelHandle": {
+      "title": "ChannelHandle",
+      "description": "Unique @handle reservation mapping to channelId",
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string" },
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["handle", "channelId", "ownerId", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Long-form video or vertical Short with server-enforced visibility and optional Meesho shopping link",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelHandle": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "shortForm": { "type": "boolean" },
+        "category": { "type": "string" },
+        "language": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private", "unlisted"] },
+        "authorizedViewerIds": { "type": "array" },
+        "tags": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "captionsText": { "type": "string" },
+        "captionsEnabled": { "type": "boolean" },
+        "commentsEnabled": { "type": "boolean" },
+        "ageRestricted": { "type": "boolean" },
+        "soundTitle": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "processingStatus": { "type": "string", "enum": ["ready", "processing", "local_media_only"] },
+        "scheduledPublishAt": { "type": "string" },
+        "viewCount": { "type": "integer" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "productSource": { "type": "string" },
+        "productUrl": { "type": "string" },
+        "productName": { "type": "string" },
+        "productPriceText": { "type": "string" },
+        "productPriceVerified": { "type": "boolean" },
+        "productImageUrl": { "type": "string" },
+        "productDescription": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "channelName", "channelHandle", "title", "videoUrl", "shortForm", "category", "language", "visibility", "captionsEnabled", "commentsEnabled", "ageRestricted", "durationMs", "processingStatus", "viewCount", "likeCount", "commentCount", "productPriceVerified", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Video comment or reply",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "likeCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["active", "hidden", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "authorName", "text", "likeCount", "pinned", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Creator or viewer playlist",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "publicFlag": { "type": "boolean" },
+        "videoIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "publicFlag", "videoIds", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Channel community post (text, image, or poll)",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelHandle": { "type": "string" },
+        "postType": { "type": "string", "enum": ["text", "image", "poll"] },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollCounts": { "type": "array" },
+        "likeCount": { "type": "integer" },
+        "moderationStatus": { "type": "string", "enum": ["active", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "channelName", "channelHandle", "postType", "text", "likeCount", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live stream session with real viewer presence and chat",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "title": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "streamStatus": { "type": "string", "enum": ["live", "ended"] },
+        "viewerCount": { "type": "integer" },
+        "playbackUrl": { "type": "string" },
+        "moderatorIds": { "type": "array" },
+        "blockedUserIds": { "type": "array" },
+        "recordingAvailable": { "type": "boolean" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "channelName", "title", "streamStatus", "viewerCount", "recordingAvailable", "startedAt", "updatedAt"]
+    },
+    "MonetizationApplication": {
+      "title": "MonetizationApplication",
+      "description": "3-step ViraX monetization application with age/guardian verification",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "termsAccepted": { "type": "boolean" },
+        "termsVersion": { "type": "string" },
+        "termsAcceptedAt": { "type": "string", "format": "date-time" },
+        "payeeLegalName": { "type": "string" },
+        "country": { "type": "string" },
+        "address": { "type": "string" },
+        "birthDateIso": { "type": "string" },
+        "under18Flag": { "type": "boolean" },
+        "guardianName": { "type": "string" },
+        "guardianRelationship": { "type": "string" },
+        "guardianVerifiedStatus": { "type": "string" },
+        "bankAccountLast4": { "type": "string" },
+        "ifscOrRouting": { "type": "string" },
+        "panOrTaxIdMasked": { "type": "string" },
+        "kycProviderStatus": { "type": "string" },
+        "reviewStatus": { "type": "string", "enum": ["not_submitted", "under_review", "approved", "rejected", "action_required", "suspended"] },
+        "rejectionReason": { "type": "string" },
+        "appealText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "termsAccepted", "termsVersion", "under18Flag", "kycProviderStatus", "reviewStatus", "createdAt", "updatedAt"]
+    },
+    "RevenueLedgerEntry": {
+      "title": "RevenueLedgerEntry",
+      "description": "Separate accounting ledger for video ads, shorts ads, shopping, and direct campaigns",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "category": { "type": "string", "enum": ["video_ads", "shorts_ads", "shopping_commission", "direct_campaign"] },
+        "videoId": { "type": "string" },
+        "estimatedUsd": { "type": "number" },
+        "finalizedUsd": { "type": "number" },
+        "platformShareUsd": { "type": "number" },
+        "creatorShareUsd": { "type": "number" },
+        "invalidatedUsd": { "type": "number" },
+        "impressions": { "type": "integer" },
+        "monetizedPlaybacks": { "type": "integer" },
+        "status": { "type": "string", "enum": ["estimated", "finalized", "reversed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "category", "estimatedUsd", "finalizedUsd", "platformShareUsd", "creatorShareUsd", "invalidatedUsd", "impressions", "monetizedPlaybacks", "status", "createdAt", "updatedAt"]
+    },
+    "ShoppingEvent": {
+      "title": "ShoppingEvent",
+      "description": "Meesho referral click & verified order attribution state machine",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productUrl": { "type": "string" },
+        "source": { "type": "string", "enum": ["meesho"] },
+        "orderState": { "type": "string", "enum": ["clicked", "order_reported", "pending_confirmation", "confirmed", "cancelled", "returned", "commission_approved", "commission_reversed", "paid"] },
+        "orderRef": { "type": "string" },
+        "commissionUsd": { "type": "number" },
+        "attributionVerified": { "type": "boolean" },
+        "viewerUserId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "videoId", "productName", "productUrl", "source", "orderState", "commissionUsd", "attributionVerified", "viewerUserId", "createdAt", "updatedAt"]
+    },
+    "PayoutRequest": {
+      "title": "PayoutRequest",
+      "description": "Creator payout with $100 minimum threshold and INR settlement fields",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "amountUsd": { "type": "number" },
+        "inrEquivalent": { "type": "number" },
+        "exchangeRate": { "type": "number" },
+        "feeUsd": { "type": "number" },
+        "taxWithheldUsd": { "type": "number" },
+        "netPayoutInr": { "type": "number" },
+        "payeeName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "processing", "paid", "failed", "reversed", "on_hold"] },
+        "transactionRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "ownerId", "amountUsd", "inrEquivalent", "exchangeRate", "feeUsd", "taxWithheldUsd", "netPayoutInr", "payeeName", "status", "createdAt", "updatedAt"]
+    },
+    "AdvertiserProfile": {
+      "title": "AdvertiserProfile",
+      "description": "Registered ViraX advertiser business profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "websiteUrl", "contactEmail", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "Direct ViraX advertiser campaign requiring admin approval",
+      "type": "object",
+      "properties": {
+        "advertiserId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "title": { "type": "string" },
+        "creativeVideoUrl": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "placement": { "type": "string", "enum": ["long_preroll", "long_end", "shorts_feed"] },
+        "targetLanguage": { "type": "string" },
+        "targetCategory": { "type": "string" },
+        "budgetUsd": { "type": "number" },
+        "spendUsd": { "type": "number" },
+        "impressions": { "type": "integer" },
+        "clicks": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["pending_review", "approved", "rejected", "paused", "completed"] },
+        "startDateIso": { "type": "string" },
+        "endDateIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["advertiserId", "businessName", "title", "creativeVideoUrl", "ctaText", "targetUrl", "placement", "budgetUsd", "spendUsd", "impressions", "clicks", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse, copyright, invalid traffic, or content moderation report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "short", "comment", "channel", "live_stream", "copyright"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "under_review", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin governance audit log",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII document"
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Creator channels"
+    },
+    "/handles/{handle}": {
+      "schema": { "$ref": "#/entities/ChannelHandle" },
+      "description": "Unique handle index"
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Videos and Shorts"
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Video comments"
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Playlists"
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Channel community posts"
+    },
+    "/live_streams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Live streams"
+    },
+    "/monetization_applications/{channelId}": {
+      "schema": { "$ref": "#/entities/MonetizationApplication" },
+      "description": "Creator monetization applications"
+    },
+    "/revenue_ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/RevenueLedgerEntry" },
+      "description": "Creator revenue accounting ledger"
+    },
+    "/shopping_events/{eventId}": {
+      "schema": { "$ref": "#/entities/ShoppingEvent" },
+      "description": "Meesho referral and order tracking events"
+    },
+    "/payouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/PayoutRequest" },
+      "description": "Creator payout requests and status"
+    },
+    "/advertisers/{advertiserId}": {
+      "schema": { "$ref": "#/entities/AdvertiserProfile" },
+      "description": "Advertiser business profiles"
+    },
+    "/ad_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "Advertiser campaigns"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Reports and copyright claims"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin audit logs"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ViraX</string>
+    <string name="tagline">Create. Upload. Watch. Earn.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_subscriptions">Subscriptions</string>
+    <string name="nav_you">You</string>
+</resources>

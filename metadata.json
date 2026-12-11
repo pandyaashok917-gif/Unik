@@ -1,0 +1,6 @@
+{
+  "name": "ViraX",
+  "description": "Create. Upload. Watch. Earn. Video social media, creator monetization, advertising & shopping platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
